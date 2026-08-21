@@ -13,12 +13,10 @@ jobs:
     steps:
       - name: Retrieve triggering commit without external actions
         shell: pwsh
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           git init .
           git remote add origin "https://github.com/${{ github.repository }}.git"
-          git -c http.extraheader="AUTHORIZATION: bearer $env:GITHUB_TOKEN" fetch --depth 1 origin "${{ github.sha }}"
+          git fetch --depth 1 origin "${{ github.sha }}"
           git checkout --detach FETCH_HEAD
 
       - name: Test Release build
