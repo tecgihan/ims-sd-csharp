@@ -4,21 +4,26 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: windows-latest
+    env:
+      SOURCE_DIR: ${{ runner.temp }}\ims-sd-csharp-source
     steps:
       - name: Retrieve triggering commit without external actions
         shell: pwsh
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git init source
-          git -C source remote add origin "https://github.com/${{ github.repository }}.git"
-          git -C source -c http.extraheader="AUTHORIZATION: bearer $env:GITHUB_TOKEN" fetch --depth 1 origin "${{ github.sha }}"
-          git -C source checkout --detach FETCH_HEAD
+          git init "$env:SOURCE_DIR"
+          git -C "$env:SOURCE_DIR" remote add origin "https://github.com/${{ github.repository }}.git"
+          git -C "$env:SOURCE_DIR" -c http.extraheader="AUTHORIZATION: bearer $env:GITHUB_TOKEN" fetch --depth 1 origin "${{ github.sha }}"
+          git -C "$env:SOURCE_DIR" checkout --detach FETCH_HEAD
 
       - name: Test Release build
         shell: pwsh
-        working-directory: source
+        working-directory: ${{ env.SOURCE_DIR }}
         run: dotnet test IMS-SD.sln -c Release
