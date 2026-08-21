@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Retrieve triggering commit without external actions
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git init source
+          git -C source remote add origin "https://github.com/${{ github.repository }}.git"
+          git -C source -c http.extraheader="AUTHORIZATION: bearer $env:GITHUB_TOKEN" fetch --depth 1 origin "${{ github.sha }}"
+          git -C source checkout --detach FETCH_HEAD
+
+      - name: Test Release build
+        shell: pwsh
+        working-directory: source
+        run: dotnet test IMS-SD.sln -c Release

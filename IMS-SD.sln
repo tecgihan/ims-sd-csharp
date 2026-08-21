@@ -1,0 +1,31 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TecGihan.ImsSd", "src\TecGihan.ImsSd\TecGihan.ImsSd.csproj", "{D41A7510-C67E-47DD-B3AE-27E9F240D960}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TecGihan.ImsSd.Tests", "tests\TecGihan.ImsSd.Tests\TecGihan.ImsSd.Tests.csproj", "{732BE89B-7E45-4A76-832E-094EEBAF3F8A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ImsSd.DeviceProbe", "tools\ImsSd.DeviceProbe\ImsSd.DeviceProbe.csproj", "{BFB93892-37A6-4EED-BEE9-5A8AA0C5EC76}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D41A7510-C67E-47DD-B3AE-27E9F240D960}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D41A7510-C67E-47DD-B3AE-27E9F240D960}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D41A7510-C67E-47DD-B3AE-27E9F240D960}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D41A7510-C67E-47DD-B3AE-27E9F240D960}.Release|Any CPU.Build.0 = Release|Any CPU
+		{732BE89B-7E45-4A76-832E-094EEBAF3F8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{732BE89B-7E45-4A76-832E-094EEBAF3F8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{732BE89B-7E45-4A76-832E-094EEBAF3F8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{732BE89B-7E45-4A76-832E-094EEBAF3F8A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BFB93892-37A6-4EED-BEE9-5A8AA0C5EC76}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BFB93892-37A6-4EED-BEE9-5A8AA0C5EC76}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BFB93892-37A6-4EED-BEE9-5A8AA0C5EC76}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BFB93892-37A6-4EED-BEE9-5A8AA0C5EC76}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,23 @@
+# .NET build output
+[Bb]in/
+[Oo]bj/
+
+# IDE and user-specific files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Hardware-derived or generated test data
+test-output/
+*.BIN
+*.bin
+*.csv
+
+# Local logs and serial captures
+*.log
+*.trace
+
+# Local-only work instructions
+IMS-SD_CSharp_移植指示書.md
